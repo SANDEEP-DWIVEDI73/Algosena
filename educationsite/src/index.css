@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #333;
+  line-height: 1.5;
+}
+
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold text-[#2d6a4f];
+  }
+  
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl leading-tight;
+  }
+  
+  h2 {
+    @apply text-3xl md:text-4xl leading-snug;
+  }
+  
+  h3 {
+    @apply text-xl md:text-2xl;
+  }
+  
+  p {
+    @apply leading-relaxed;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-[#e76f51] hover:bg-[#e76f51]/90 text-white px-6 py-3 rounded-md font-medium transition-all duration-300;
+  }
+  
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-[#2d6a4f] mb-4;
+  }
+  
+  .section-divider {
+    @apply w-16 h-1 bg-[#e76f51] mx-auto mt-4 mb-6;
+  }
+}
+
+/* Custom animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.8s ease-in-out forwards;
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.8s ease-in-out forwards;
+}
+
+/* Tailwind suggestion */
+/* .text-3xl {
+  animation: float 2s ease-in-out infinite;
+} */
+
+/* Add in global styles or Tailwind plugin */
+@keyframes float {
+  0%, 100% { transform: translateY(-0.5rem); }
+  50% { transform: translateY(0.5rem); }
+}
+
+
+/* for scrollbar *//* Custom Scrollbar */
+.custom-scroll::-webkit-scrollbar {
+  height: 8px;   /* horizontal scrollbar thickness */
+}
+
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: #8cc63f; /* green scrollbar thumb */
+  border-radius: 4px;
+}
+
+.custom-scroll::-webkit-scrollbar-track {
+  background: #e5e5e5; /* track background */
+}
+
+/* Force scrollbar always visible */
+.custom-scroll {
+  scrollbar-gutter: stable;
+  overflow-x: scroll;
+}
